@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Too Clever: The Documentary</title>
+<meta name="claude:search" content="A mockumentary about one student's chemistry award, A* at A-level and top history grade, told in chapters with invented experts and an applause button. Parody.">
+<style>
+:root{--bg:#0b0b0d;--card:#17171b;--gold:#e8b84a;--ink:#f1ede4;--dim:#9d988e}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,serif;overflow-x:hidden}
+header{min-height:80vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,#3a2d12,#0b0b0d 70%)}
+h1{font-size:clamp(2.8rem,14vw,6rem);line-height:1;margin:.2em 0;letter-spacing:.02em;text-transform:uppercase}
+.kick{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font:12px sans-serif}
+main{max-width:660px;margin:0 auto;padding:10px 20px 70px}
+h2{font-size:1.9rem;line-height:1.2;margin:.2em 0 .6em}
+section{padding:40px 0;border-bottom:1px solid #2c2a26}
+.vo{border-left:3px solid var(--gold);padding-left:16px;font-style:italic;color:#d8d2c4}
+.talk{background:var(--card);border-radius:8px;padding:16px 18px;margin:16px 0}
+.talk b{display:block;color:var(--gold);font:bold 12px sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats div{background:var(--card);padding:14px 4px;border-radius:8px}
+.stats strong{display:block;font-size:1.9rem;color:var(--gold)}
+small{color:var(--dim)}
+button{font:bold 1.05rem Georgia,serif;background:var(--gold);color:#111;border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
+.fall{position:fixed;top:-40px;font-size:26px;pointer-events:none;animation:f 2.6s linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="kick">A completely unbiased documentary</div>
+<h1>Too<br>Clever</h1>
+<p>The true-ish story of a chemistry award, an A* and a history grade nobody will shut up about.</p>
+<p><small>A parody. Experts, quotes and dramatic details are made up. ▼ Scroll to begin</small></p>
+</header>
+<main>
+<section><div class="kick">Chapter 1</div><h2>Before the Greatness</h2>
+<p class="vo">"Nobody could have known. It was an ordinary day. An ordinary school. And then somebody opened a textbook... on purpose."</p>
+<p>Early life was unremarkable. Meals were eaten. Homework was occasionally done on the bus. But witnesses report a strange habit: reading the question twice.</p>
+<div class="talk"><b>A former desk neighbour (invented)</b>"They asked for a second sheet of paper. We all knew then."</div></section>
+
+<section><div class="kick">Chapter 2</div><h2>The Chemistry Years</h2>
+<p class="vo">"Where others saw a periodic table, our subject saw a to-do list."</p>
+<p>Titrations fell. Moles were counted. The Bunsen burner learned respect. It ended the only way it could: with an actual award, in chemistry.</p>
+<div class="talk"><b>Professor I. M. Jealous, Institute of Made-Up Studies</b>"I have studied chemistry for forty years. Nobody has ever given me so much as a sticker."</div></section>
+
+<section><div class="kick">Chapter 3</div><h2>The Star</h2>
+<p class="vo">"An A was available. It was not enough."</p>
+<p>Results day. Envelope. Silence. Then one letter and one small symbol: A*. The family group chat has not recovered.</p>
+<div class="talk"><b>A relative (also invented)</b>"They've mentioned it at two weddings and a dentist appointment."</div></section>
+
+<section><div class="kick">Chapter 4</div><h2>Making History</h2>
+<p class="vo">"Most people study the past. Some people become a problem for it."</p>
+<p>Then came the big one: the highest grade in A-level History. Essays were argued, dates were deployed, and the word "furthermore" was used without mercy.</p>
+<div class="talk"><b>Dr. Ann Tiquity, Department of Things That Already Happened</b>"We may need to add a new era. Before The Results, and After."</div></section>
+
+<section><div class="kick">The evidence</div><h2>By the Numbers</h2>
+<div class="stats"><div><strong>1</strong>chemistry award</div><div><strong>A*</strong>at A-level</div><div><strong>#1</strong>in History</div></div>
+<p><small>Unofficial figures: times brought up today, 14. Humility remaining, 0%.</small></p></section>
+
+<section style="text-align:center;border:0"><div class="kick">Epilogue</div><h2>The Legend Continues</h2>
+<p class="vo">"Where are they now? Probably telling someone about it."</p>
+<button id="b">👏 Applaud</button>
+<p id="c" aria-live="polite">Applause so far: 0</p>
+<p><small>No historians were harmed in the making of this film.</small></p></section>
+</main>
+<script>
+let n=0;
+document.getElementById('b').addEventListener('click',()=>{
+document.getElementById('c').textContent='Applause so far: '+(++n);
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fall';s.textContent=['🏆','⭐','⚗️','📜','👏'][i%5];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3300)}
+});
+</script>
+</body>
+</html>
